@@ -1,0 +1,78 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg: #f5f7fb;
+  --fg: #0b1020;
+  --muted: #5d6478;
+  --card: #ffffff;
+  --line: rgba(11, 16, 32, 0.09);
+  --dot: rgba(37, 84, 255, 0.16);
+  --accent: #2554ff;
+  --accent-soft: #e6ecff;
+  --orange: #ff6b1a;
+  --orange-soft: #fff0e6;
+  --select: #0d99ff;
+}
+
+.dark {
+  --bg: #070a14;
+  --fg: #eef1fb;
+  --muted: #8a91a8;
+  --card: #0f1424;
+  --line: rgba(255, 255, 255, 0.08);
+  --dot: rgba(93, 128, 255, 0.14);
+  --accent: #5b80ff;
+  --accent-soft: #141d3d;
+  --orange: #ff8540;
+  --orange-soft: #2d1a0f;
+  --select: #3aaeff;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-card: var(--card);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-orange: var(--orange);
+  --color-orange-soft: var(--orange-soft);
+  --color-select: var(--select);
+  --font-sans: var(--font-dm-sans);
+  --font-mono: var(--font-dm-mono);
+  --font-serif: var(--font-instrument);
+  --animate-marquee: marquee 28s linear infinite;
+  --animate-spin-slow: spin 18s linear infinite;
+
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  transition: background-color 0.5s ease, color 0.5s ease;
+}
+
+.canvas-grid {
+  background-image: radial-gradient(var(--dot) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+::selection {
+  background: var(--orange);
+  color: #fff;
+}
