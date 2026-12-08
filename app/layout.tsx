@@ -15,7 +15,7 @@ const instrument = Instrument_Serif({
 });
 
 export const metadata: Metadata = {
-  title: "Your Name | UI Designer",
+  title: "Esther Alayande | UI Designer",
   description: "UI designer crafting clean, thoughtful interfaces.",
 };
 

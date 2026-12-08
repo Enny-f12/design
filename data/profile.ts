@@ -6,6 +6,8 @@ export const profile = {
   location: "Lagos, Nigeria",
   email: "alayandeesther469@email.com",
   photo: "/images/me.jpeg",
+  phone: "0701 529 7437",
+  phoneLink: "+2347015297437",
   intro: "a UI designer turning messy ideas into clean, simple screens people enjoy using.",
   about:
     "I care about the small details: the spacing, the hover, the moment a screen just makes sense. Good design should feel invisible.",

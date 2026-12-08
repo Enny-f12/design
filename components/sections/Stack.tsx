@@ -56,7 +56,7 @@ function ToolCard({ tool, index }: { tool: Tool; index: number }) {
     >
       <div className="absolute -right-10 -top-10 h-32 w-32 rounded-full bg-orange/10 blur-2xl transition-transform duration-700 group-hover:scale-[2.5]" />
 
-      <div className="relative mb-10 grid h-12 w-12 place-items-center rounded-2xl bg-accent-soft text-accent transition-all duration-500 group-hover:rotate-[360deg] group-hover:bg-orange group-hover:text-white">
+      <div className="relative mb-10 grid h-12 w-12 place-items-center rounded-2xl bg-accent-soft text-accent transition-all duration-500 group-hover:rotate-360 group-hover:bg-orange group-hover:text-white">
         {showLogo ? (
           <Image
             src={tool.logo}
@@ -98,7 +98,7 @@ function ToolCard({ tool, index }: { tool: Tool; index: number }) {
             whileInView={{ width: `${tool.level}%` }}
             viewport={{ once: true }}
             transition={{ duration: 1.4, delay: 0.3 + (index % 3) * 0.1, ease }}
-            className="h-full rounded-full bg-gradient-to-r from-accent to-orange"
+            className="h-full rounded-full bg-linear-to-r from-accent to-orange"
           />
         </div>
         <span className="font-mono text-[11px] text-muted">{tool.level}%</span>
