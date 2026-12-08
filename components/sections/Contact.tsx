@@ -16,7 +16,7 @@ export default function Contact() {
 
   return (
     <section ref={ref} id="contact" className="relative overflow-hidden bg-accent px-6 pb-10 pt-32 text-white">
-      <div className="pointer-events-none absolute inset-0 opacity-30 [background-image:radial-gradient(rgba(255,255,255,0.35)_1px,transparent_1px)] [background-size:22px_22px]" />
+      <div className="pointer-events-none absolute inset-0 opacity-30 bg-[radial-gradient(rgba(255,255,255,0.35)_1px,transparent_1px)] bg-size-[22px_22px]" />
 
       <div className="relative mx-auto max-w-6xl">
         <p className="mb-6 flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-white/70">
@@ -25,7 +25,7 @@ export default function Contact() {
         </p>
 
         <motion.div style={{ scale }} className="origin-left">
-          <h2 className="text-6xl font-semibold leading-[0.95] tracking-[-0.05em] sm:text-8xl md:text-[140px]">
+          <h2 className="text-6xl font-semibold leading-[0.95] tracking-tighter sm:text-8xl md:text-[140px]">
             Let&apos;s make
             <br />
             something{" "}

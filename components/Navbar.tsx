@@ -49,7 +49,7 @@ export default function Navbar() {
 
   return (
     <>
-      <motion.div style={{ scaleX: progress }} className="fixed inset-x-0 top-0 z-[60] h-[3px] origin-left bg-gradient-to-r from-accent to-orange" />
+      <motion.div style={{ scaleX: progress }} className="fixed inset-x-0 top-0 z-60 h-0.75 origin-left bg-linear-to-r from-accent to-orange" />
 
       <motion.header
         initial={{ y: -60, opacity: 0 }}

@@ -24,13 +24,13 @@ export default function Hero() {
     <section ref={ref} id="home" className="canvas-grid relative flex min-h-screen items-center overflow-hidden px-6">
       <motion.div
         aria-hidden
-        className="pointer-events-none absolute -right-40 -top-40 h-[520px] w-[520px] rounded-full bg-accent/20 blur-[120px]"
+        className="pointer-events-none absolute -right-40 -top-40 h-130 w-130 rounded-full bg-accent/20 blur-[120px]"
         animate={{ scale: [1, 1.15, 1], opacity: [0.6, 1, 0.6] }}
         transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
       />
       <motion.div
         aria-hidden
-        className="pointer-events-none absolute -bottom-40 left-1/3 h-[420px] w-[420px] rounded-full bg-orange/15 blur-[120px]"
+        className="pointer-events-none absolute -bottom-40 left-1/3 h-105 w-105 rounded-full bg-orange/15 blur-[120px]"
         animate={{ scale: [1.1, 1, 1.1], opacity: [0.8, 0.5, 0.8] }}
         transition={{ duration: 9, repeat: Infinity, ease: "easeInOut" }}
       />
@@ -122,7 +122,7 @@ function PhotoCard() {
         <Handles />
       </div>
 
-      <div className="relative aspect-[4/5] overflow-hidden rounded-3xl border border-line bg-accent-soft shadow-2xl">
+      <div className="relative aspect-4/5 overflow-hidden rounded-3xl border border-line bg-accent-soft shadow-2xl">
         {showPhoto ? (
           <Image
             src={profile.photo}

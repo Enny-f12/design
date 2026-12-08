@@ -62,7 +62,7 @@ function ProjectCard({ project, index, wide }: { project: Project; index: number
 
       <div
         className={`relative overflow-hidden rounded-3xl border border-line bg-card ${
-          wide ? "aspect-[4/3] md:aspect-[2/1]" : "aspect-[4/3]"
+          wide ? "aspect-4/3 md:aspect-2/1" : "aspect-4/3"
         }`}
       >
         <motion.div style={{ scale: imageScale }} className="absolute inset-0">
@@ -119,7 +119,7 @@ function Placeholder({ color }: { color: string }) {
       className="absolute inset-0 flex items-center justify-center"
       style={{ background: `linear-gradient(135deg, ${color}1a, ${color}66)` }}
     >
-      <div className="w-[55%] rounded-xl border border-line bg-card p-4 shadow-2xl transition-transform duration-700 ease-out group-hover:-translate-y-3 group-hover:rotate-[-2deg]">
+      <div className="w-[55%] rounded-xl border border-line bg-card p-4 shadow-2xl transition-transform duration-700 ease-out group-hover:-translate-y-3 group-hover:-rotate-2">
         <div className="mb-3 flex gap-1.5">
           <span className="h-2 w-2 rounded-full bg-fg/15" />
           <span className="h-2 w-2 rounded-full bg-fg/15" />
