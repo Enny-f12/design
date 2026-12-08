@@ -3,7 +3,7 @@
 import { useRef, useState, type ReactNode } from "react";
 import Image from "next/image";
 import { motion, useScroll, useTransform } from "framer-motion";
-import { ArrowDown, Sparkles, MapPin, PenTool, Code2 } from "lucide-react";
+import { ArrowDown, Sparkles, MapPin, PenTool, Code2, ArrowUpRight } from "lucide-react";
 import { SwipeText, Swipe, Handles, ease } from "@/components/ui";
 import { profile } from "@/data/profile";
 
@@ -24,13 +24,13 @@ export default function Hero() {
     <section ref={ref} id="home" className="canvas-grid relative flex min-h-screen items-center overflow-hidden px-6">
       <motion.div
         aria-hidden
-        className="pointer-events-none absolute -right-40 -top-40 h-130 w-130 rounded-full bg-accent/20 blur-[120px]"
+        className="pointer-events-none absolute -right-40 -top-40 h-[520px] w-[520px] rounded-full bg-accent/20 blur-[120px]"
         animate={{ scale: [1, 1.15, 1], opacity: [0.6, 1, 0.6] }}
         transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
       />
       <motion.div
         aria-hidden
-        className="pointer-events-none absolute -bottom-40 left-1/3 h-105 w-105 rounded-full bg-orange/15 blur-[120px]"
+        className="pointer-events-none absolute -bottom-40 left-1/3 h-[420px] w-[420px] rounded-full bg-orange/15 blur-[120px]"
         animate={{ scale: [1.1, 1, 1.1], opacity: [0.8, 0.5, 0.8] }}
         transition={{ duration: 9, repeat: Infinity, ease: "easeInOut" }}
       />
@@ -97,7 +97,7 @@ export default function Hero() {
             <Chip icon={<PenTool size={16} />} label="Design" delay={1.5} />
           </motion.div>
           <motion.div style={{ y: chipDown }} className="absolute -right-8 top-[58%] z-20 hidden sm:block">
-            <Chip icon={<Code2 size={16} />} label="Code" delay={1.7} dark />
+            <Chip icon={<Code2 size={16} />} label="Code" delay={1.7} dark href={profile.codeLink} />
           </motion.div>
         </motion.div>
       </motion.div>
@@ -122,7 +122,7 @@ function PhotoCard() {
         <Handles />
       </div>
 
-      <div className="relative aspect-4/5 overflow-hidden rounded-3xl border border-line bg-accent-soft shadow-2xl">
+      <div className="relative aspect-[4/5] overflow-hidden rounded-3xl border border-line bg-accent-soft shadow-2xl">
         {showPhoto ? (
           <Image
             src={profile.photo}
@@ -177,18 +177,35 @@ function Scribble() {
 }
 
 // small floating tag beside the photo
-function Chip({ icon, label, delay, dark = false }: { icon: ReactNode; label: string; delay: number; dark?: boolean }) {
+function Chip({
+  icon,
+  label,
+  delay,
+  dark = false,
+  href,
+}: {
+  icon: ReactNode;
+  label: string;
+  delay: number;
+  dark?: boolean;
+  href?: string;
+}) {
+  const Tag = href ? motion.a : motion.div;
+
   return (
     <motion.div
       initial={{ opacity: 0, scale: 0.5, rotate: dark ? 20 : -20 }}
       animate={{ opacity: 1, scale: 1, rotate: dark ? 6 : -6 }}
       transition={{ duration: 0.8, delay, ease }}
     >
-      <motion.div
+      <Tag
+        href={href}
+        target={href ? "_blank" : undefined}
+        rel={href ? "noreferrer" : undefined}
         animate={{ y: [0, -10, 0] }}
         transition={{ duration: dark ? 4.5 : 3.5, repeat: Infinity, ease: "easeInOut" }}
         whileHover={{ scale: 1.1, rotate: 0 }}
-        className={`flex items-center gap-2 rounded-2xl px-4 py-2.5 text-sm font-medium shadow-xl backdrop-blur-md ${
+        className={`group flex items-center gap-2 rounded-2xl px-4 py-2.5 text-sm font-medium shadow-xl backdrop-blur-md ${href ? "cursor-pointer" : ""} ${
           dark ? "bg-fg text-bg" : "border border-line bg-card/90 text-fg"
         }`}
       >
@@ -196,7 +213,13 @@ function Chip({ icon, label, delay, dark = false }: { icon: ReactNode; label: st
           {icon}
         </span>
         {label}
-      </motion.div>
+        {href && (
+          <ArrowUpRight
+            size={14}
+            className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+          />
+        )}
+      </Tag>
     </motion.div>
   );
 }

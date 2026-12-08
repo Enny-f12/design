@@ -6,13 +6,14 @@ export const profile = {
   location: "Lagos, Nigeria",
   email: "alayandeesther469@email.com",
   photo: "/images/me.jpeg",
+  codeLink: "https://eap.vercel.app/",
   phone: "0701 529 7437",
   phoneLink: "+2347015297437",
   intro: "a UI designer turning messy ideas into clean, simple screens people enjoy using.",
   about:
     "I care about the small details: the spacing, the hover, the moment a screen just makes sense. Good design should feel invisible.",
   aboutMore:
-    " I'm a UI designer who also writes code. I design in Figma and build with Next.js, TypeScript and Tailwind, so the details I sketch are the details that ship: the spacing, the motion, the dark mode, all of it. That means smoother handoffs, fewer 'this isn't what I designed' moments, and screens that feel as good in the browser as they look on the canvas.",
+    " I'm a UI designer who also writes code. I design in Figma and build with Next.js, TypeScript and Tailwind, so the details I sketch are the details that ship: the spacing, the motion, the dark mode, all of it." ,
   skills: ["UI Design", "Design Systems", "Prototyping", "Wireframing", "User Flows", "Web Design", "Mobile Apps"],
   socials: [
     

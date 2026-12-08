@@ -10,7 +10,7 @@ export default function Contact() {
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "center center"] });
 
-  // big title zooms in and the star turns as you arrive
+  
   const scale = useTransform(scrollYProgress, [0, 1], [0.7, 1]);
   const spin = useTransform(scrollYProgress, [0, 1], [-180, 0]);
 
@@ -21,7 +21,7 @@ export default function Contact() {
       <div className="relative mx-auto max-w-6xl">
         <p className="mb-6 flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-white/70">
           <span className="h-px w-6 bg-white" />
-          Frame 05 / Contact
+          Contact
         </p>
 
         <motion.div style={{ scale }} className="origin-left">
